@@ -58,6 +58,24 @@ open http://localhost:8000/docs           # Swagger UI
 curl http://localhost:8000/openapi.json   # OpenAPI spec for Dify
 ```
 
+## Initialize the palace
+
+The stack is up but the palace is empty — `/status`, `/search`, `/drawers` and
+the rest will return *"No palace found"* until you initialize it. Run this
+once, after the first `docker compose up`:
+
+```bash
+docker compose exec mempalace-api mempalace init /data
+docker compose restart mempalace-api
+
+# Verify
+curl -s http://localhost:8000/status | jq
+```
+
+This creates the palace state under `/data/.mempalace/` inside the container,
+which is bind-mounted to `./mempalace-data/.mempalace/` on the host. The
+restart clears any cached "no palace" state in the running api process.
+
 ## Host layout
 
 Everything is bind-mounted under `./mempalace-data/` so it stays accessible
