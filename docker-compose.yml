@@ -1,0 +1,30 @@
+services:
+  chroma:
+    image: chromadb/chroma:0.6.3
+    container_name: mempalace-chroma
+    restart: unless-stopped
+    environment:
+      IS_PERSISTENT: "TRUE"
+      PERSIST_DIRECTORY: /data
+      ANONYMIZED_TELEMETRY: "FALSE"
+    volumes:
+      - ./mempalace-data/chroma:/data
+
+  mempalace-api:
+    build: .
+    image: mempalace-api:local
+    container_name: mempalace-api
+    restart: unless-stopped
+    depends_on:
+      - chroma
+    environment:
+      CHROMA_HOST: chroma
+      CHROMA_PORT: "8000"
+      HOME: /data
+    ports:
+      - "8000:8000"
+    volumes:
+      # Everything mempalace cares about lives here, host-accessible:
+      #   ./mempalace-data/.mempalace/   palace state (config, identity, KG sqlite, wing_config)
+      #   ./mempalace-data/sources/      drop files here for `mempalace mine`
+      - ./mempalace-data:/data

@@ -1,0 +1,23 @@
+# Local development checkout of the fork — Dockerfile clones it fresh at build time.
+repo/
+
+# Runtime data created by the compose stack (root-owned bind mounts).
+mempalace-data/
+data/
+
+# Local Claude Code session state.
+.claude/
+resume.sh
+
+# Editor / OS junk
+.idea/
+.vscode/
+.DS_Store
+*.swp
+*~
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
